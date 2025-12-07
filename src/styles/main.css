@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 自定义组件样式 */
+@layer components {
+  .card-modern {
+    @apply bg-white rounded-2xl shadow-soft border border-gray-100;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-medium hover:-translate-y-0.5;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-tcm-primary to-tcm-primary-dark text-white font-medium;
+    @apply shadow-lg hover:shadow-xl transition-all duration-300;
+    @apply active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-tcm-secondary to-tcm-green text-white font-medium;
+    @apply shadow-md hover:shadow-lg transition-all duration-300;
+  }
+  
+  .badge-modern {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+    @apply bg-tcm-green-light text-tcm-green;
+  }
+  
+  .price-tag {
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg font-semibold;
+  }
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Vant 组件样式覆盖 */
+.van-button--primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.van-button--primary:active {
+  transform: scale(0.98) !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3) !important;
+}
+
+.van-button--primary:disabled {
+  background: #cbd5e1 !important;
+  box-shadow: none !important;
+  opacity: 0.6 !important;
+}
+
+.van-nav-bar {
+  background: white !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.van-nav-bar__title {
+  font-weight: 600 !important;
+  color: #1e293b !important;
+}
+
+.van-popup {
+  border-radius: 20px 20px 0 0 !important;
+}
+
+.van-checkbox__icon--checked {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+}
+
+.van-radio__icon--checked {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+}
+
